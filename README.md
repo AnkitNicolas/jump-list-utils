@@ -59,3 +59,10 @@ insertion O(n), so the logarithmic search benefit is only realized when
 insertions are infrequent relative to searches. The stride is
 `max(2, ceil(sqrt(size)))`, which keeps the skip list short enough to be
 useful even for small lists.
+
+## Design notes
+
+The window stores values eagerly rather than keeping running aggregates. Running
+sums drift with floating point over long streams, and recomputing from a small
+buffer is cheap enough that the drift is not worth the speed.
+
